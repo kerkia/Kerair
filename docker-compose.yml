@@ -1,0 +1,11 @@
+services:
+  kerair:
+    build: .
+    image: kerair:latest
+    container_name: kerair
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data

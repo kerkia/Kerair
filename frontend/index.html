@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>Kerair</title>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1 id="device">Kerair</h1>
+        <p id="status" class="muted">Loading…</p>
+      </div>
+      <a class="btn" href="/api/export.csv?hours=720" download>Export CSV</a>
+    </header>
+    <main>
+      <section id="tiles" class="tiles" aria-label="Current readings"></section>
+      <section class="panel" aria-label="History">
+        <div class="panel-head">
+          <h2 id="chart-title">History</h2>
+          <div id="ranges" class="seg" role="group" aria-label="Time range"></div>
+        </div>
+        <div id="chart" class="chart"></div>
+        <p id="chart-note" class="muted small"></p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
