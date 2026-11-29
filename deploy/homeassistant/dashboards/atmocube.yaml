@@ -1,0 +1,128 @@
+# Atmocube air-quality dashboard (Home Assistant, YAML mode).
+# Registered in configuration.yaml under lovelace > dashboards.
+title: Air
+views:
+  - title: Atmocube
+    path: atmocube
+    icon: mdi:air-filter
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Now
+            icon: mdi:air-filter
+          - type: gauge
+            entity: sensor.atmocube_co2
+            name: CO₂
+            min: 400
+            max: 2000
+            needle: true
+            severity:
+              green: 400
+              yellow: 1000
+              red: 1400
+          - type: tile
+            entity: sensor.atmocube_air_quality_index
+            name: Air quality index
+            icon: mdi:leaf
+          - type: tile
+            entity: sensor.atmocube_temperature
+            name: Temperature
+          - type: tile
+            entity: sensor.atmocube_humidity
+            name: Humidity
+          - type: tile
+            entity: sensor.atmocube_absolute_humidity
+            name: Absolute humidity
+            icon: mdi:water
+          - type: tile
+            entity: sensor.atmocube_pressure
+            name: Pressure
+          - type: tile
+            entity: sensor.atmocube_noise
+            name: Noise
+          - type: tile
+            entity: sensor.atmocube_light
+            name: Light
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Particles and gases
+            icon: mdi:blur
+          - type: tile
+            entity: sensor.atmocube_pm1
+            name: PM1
+          - type: tile
+            entity: sensor.atmocube_pm2_5
+            name: PM2.5
+          - type: tile
+            entity: sensor.atmocube_pm4
+            name: PM4
+            icon: mdi:blur
+          - type: tile
+            entity: sensor.atmocube_pm10
+            name: PM10
+          - type: tile
+            entity: sensor.atmocube_tvoc
+            name: TVOC
+          - type: tile
+            entity: sensor.atmocube_voc_index
+            name: VOC index
+            icon: mdi:chemical-weapon
+          - type: tile
+            entity: sensor.atmocube_nox_index
+            name: NOx index
+            icon: mdi:molecule
+          - type: tile
+            entity: sensor.atmocube_formaldehyde
+            name: Formaldehyde
+            icon: mdi:flask-outline
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Last 24 hours
+            icon: mdi:chart-line
+          - type: history-graph
+            title: CO₂
+            hours_to_show: 24
+            entities:
+              - entity: sensor.atmocube_co2
+                name: CO₂
+          - type: history-graph
+            title: Temperature
+            hours_to_show: 24
+            entities:
+              - entity: sensor.atmocube_temperature
+                name: Temperature
+          - type: history-graph
+            title: Humidity
+            hours_to_show: 24
+            entities:
+              - entity: sensor.atmocube_humidity
+                name: Humidity
+          - type: history-graph
+            title: Particles
+            hours_to_show: 24
+            entities:
+              - entity: sensor.atmocube_pm1
+                name: PM1
+              - entity: sensor.atmocube_pm2_5
+                name: PM2.5
+              - entity: sensor.atmocube_pm10
+                name: PM10
+          - type: history-graph
+            title: TVOC
+            hours_to_show: 24
+            entities:
+              - entity: sensor.atmocube_tvoc
+                name: TVOC
+          - type: history-graph
+            title: Noise
+            hours_to_show: 24
+            entities:
+              - entity: sensor.atmocube_noise
+                name: Noise

@@ -60,3 +60,20 @@ rest: !include atmocube.yaml
 ```
 
 Restart the `homeassistant` container after changing it.
+
+The "Air" dashboard is `deploy/homeassistant/dashboards/atmocube.yaml`
+(on the NAS: `config/dashboards/atmocube.yaml`), registered in
+`configuration.yaml`:
+
+```yaml
+lovelace:
+  dashboards:
+    atmocube-air:
+      mode: yaml
+      title: Air
+      icon: mdi:air-filter
+      show_in_sidebar: true
+      filename: dashboards/atmocube.yaml
+```
+
+It is a file-based dashboard: edit the file, not the Home Assistant UI.
