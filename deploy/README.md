@@ -46,3 +46,17 @@ Build the front end on the PC (`npm run build` in `frontend/`), copy
   Home Assistant 2026.8 this is set in Settings > System > Network (stored in
   `config/.storage/http`); the `http:` block in `configuration.yaml` is ignored.
 - Task `cloudflared-deploy` restarts the connector.
+
+## Atmocube in Home Assistant
+
+`deploy/homeassistant/atmocube.yaml` defines 16 `sensor.atmocube_*` entities
+that Home Assistant reads every minute from Kerair's local feed
+(`http://127.0.0.1:8000/api/latest`). On the NAS it sits in
+`/volume1/docker/homeassistant/config/` and is loaded by this line in
+`configuration.yaml`:
+
+```yaml
+rest: !include atmocube.yaml
+```
+
+Restart the `homeassistant` container after changing it.
