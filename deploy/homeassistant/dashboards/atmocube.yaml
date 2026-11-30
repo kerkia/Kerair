@@ -7,253 +7,303 @@
 # Each gauge stops a little inside the red band, so the needle rests at the
 # end of the scale for anything worse.
 # Not published by Atmo, so assumed here: the air quality index bands
-# (standard AQI steps of 50) and PM4 (PM2.5 bands reused).
+# (standard AQI steps of 50) and PM4 (PM2.5 bands reused). Atmo does not rate
+# absolute humidity, so its gauge has a single neutral colour.
+#
+# Two layouts from the same cards: a wide one (banner of main gauges, a row of
+# detail gauges, two rows of 24-hour charts) and a narrow one for phones.
+# Each card is defined once in the wide layout and reused by name below.
 title: Air
 views:
   - title: Atmocube
     path: atmocube
     icon: mdi:air-filter
-    type: sections
-    max_columns: 4
-    sections:
-      - type: grid
+    type: panel
+    cards:
+      - type: vertical-stack
         cards:
-          - type: heading
-            heading: Air quality
-            icon: mdi:air-filter
-          - type: gauge
-            entity: sensor.atmocube_air_quality_index
-            name: Air quality
-            min: 0
-            max: 200
-            needle: true
-            segments:
-              - { from: 0, color: "#2e9e44" }
-              - { from: 51, color: "#f2c037" }
-              - { from: 101, color: "#f08c2e" }
-              - { from: 151, color: "#d93a3a" }
-            grid_options: { columns: 4 }
-          - type: gauge
-            entity: sensor.atmocube_co2
-            name: CO₂
-            min: 400
-            max: 2000
-            needle: true
-            segments:
-              - { from: 400, color: "#2e9e44" }
-              - { from: 600, color: "#f2c037" }
-              - { from: 1000, color: "#f08c2e" }
-              - { from: 1500, color: "#d93a3a" }
-            grid_options: { columns: 4 }
-          - type: gauge
-            entity: sensor.atmocube_tvoc
-            name: TVOC
-            min: 0
-            max: 0.8
-            needle: true
-            segments:
-              - { from: 0, color: "#2e9e44" }
-              - { from: 0.088, color: "#f2c037" }
-              - { from: 0.262, color: "#f08c2e" }
-              - { from: 0.661, color: "#d93a3a" }
-            grid_options: { columns: 4 }
-          - type: gauge
-            entity: sensor.atmocube_voc_index
-            name: VOC index
-            min: 1
-            max: 400
-            needle: true
-            segments:
-              - { from: 1, color: "#2e9e44" }
-              - { from: 200, color: "#f2c037" }
-              - { from: 250, color: "#f08c2e" }
-              - { from: 350, color: "#d93a3a" }
-            grid_options: { columns: 4 }
-          - type: gauge
-            entity: sensor.atmocube_nox_index
-            name: NOx index
-            min: 1
-            max: 350
-            needle: true
-            segments:
-              - { from: 1, color: "#2e9e44" }
-              - { from: 50, color: "#f2c037" }
-              - { from: 100, color: "#f08c2e" }
-              - { from: 300, color: "#d93a3a" }
-            grid_options: { columns: 4 }
-          - type: gauge
-            entity: sensor.atmocube_formaldehyde
-            name: Formaldehyde
-            min: 0
-            max: 0.4
-            needle: true
-            segments:
-              - { from: 0, color: "#2e9e44" }
-              - { from: 0.06, color: "#f2c037" }
-              - { from: 0.11, color: "#f08c2e" }
-              - { from: 0.31, color: "#d93a3a" }
-            grid_options: { columns: 4 }
+          # ---------- Wide screens ----------
+          - type: conditional
+            conditions:
+              - condition: screen
+                media_query: "(min-width: 1000px)"
+            card:
+              type: vertical-stack
+              cards:
+                - type: horizontal-stack
+                  cards:
+                    - &aqi
+                      type: gauge
+                      entity: sensor.atmocube_air_quality_index
+                      name: Air quality
+                      min: 0
+                      max: 200
+                      needle: true
+                      segments:
+                        - { from: 0, color: "#2e9e44" }
+                        - { from: 51, color: "#f2c037" }
+                        - { from: 101, color: "#f08c2e" }
+                        - { from: 151, color: "#d93a3a" }
+                    - &co2
+                      type: gauge
+                      entity: sensor.atmocube_co2
+                      name: CO₂
+                      min: 400
+                      max: 2000
+                      needle: true
+                      segments:
+                        - { from: 400, color: "#2e9e44" }
+                        - { from: 600, color: "#f2c037" }
+                        - { from: 1000, color: "#f08c2e" }
+                        - { from: 1500, color: "#d93a3a" }
+                    # Temperature and humidity are best mid-scale.
+                    - &temperature
+                      type: gauge
+                      entity: sensor.atmocube_temperature
+                      name: Temperature
+                      min: 5
+                      max: 40
+                      needle: true
+                      segments:
+                        - { from: 5, color: "#d93a3a" }
+                        - { from: 11, color: "#f08c2e" }
+                        - { from: 15, color: "#f2c037" }
+                        - { from: 17, color: "#8bc34a" }
+                        - { from: 20, color: "#2e9e44" }
+                        - { from: 26, color: "#8bc34a" }
+                        - { from: 29, color: "#f2c037" }
+                        - { from: 33, color: "#f08c2e" }
+                        - { from: 39, color: "#d93a3a" }
+                    - &humidity
+                      type: gauge
+                      entity: sensor.atmocube_humidity
+                      name: Humidity
+                      min: 0
+                      max: 100
+                      needle: true
+                      segments:
+                        - { from: 0, color: "#d93a3a" }
+                        - { from: 15, color: "#f08c2e" }
+                        - { from: 20, color: "#f2c037" }
+                        - { from: 35, color: "#8bc34a" }
+                        - { from: 40, color: "#2e9e44" }
+                        - { from: 50, color: "#8bc34a" }
+                        - { from: 65, color: "#f2c037" }
+                        - { from: 75, color: "#f08c2e" }
+                        - { from: 87, color: "#d93a3a" }
+                    - &noise
+                      type: gauge
+                      entity: sensor.atmocube_noise
+                      name: Noise
+                      min: 20
+                      max: 100
+                      needle: true
+                      segments:
+                        - { from: 20, color: "#2e9e44" }
+                        - { from: 40, color: "#f2c037" }
+                        - { from: 60, color: "#f08c2e" }
+                        - { from: 80, color: "#d93a3a" }
+                    - type: vertical-stack
+                      cards:
+                        - &light
+                          type: tile
+                          entity: sensor.atmocube_light
+                          name: Light
+                        - &pressure
+                          type: tile
+                          entity: sensor.atmocube_pressure
+                          name: Pressure
+                - type: horizontal-stack
+                  cards:
+                    - &tvoc
+                      type: gauge
+                      entity: sensor.atmocube_tvoc
+                      name: TVOC
+                      min: 0
+                      max: 0.8
+                      needle: true
+                      segments:
+                        - { from: 0, color: "#2e9e44" }
+                        - { from: 0.088, color: "#f2c037" }
+                        - { from: 0.262, color: "#f08c2e" }
+                        - { from: 0.661, color: "#d93a3a" }
+                    - &voc_index
+                      type: gauge
+                      entity: sensor.atmocube_voc_index
+                      name: VOC index
+                      min: 1
+                      max: 400
+                      needle: true
+                      segments:
+                        - { from: 1, color: "#2e9e44" }
+                        - { from: 200, color: "#f2c037" }
+                        - { from: 250, color: "#f08c2e" }
+                        - { from: 350, color: "#d93a3a" }
+                    - &nox_index
+                      type: gauge
+                      entity: sensor.atmocube_nox_index
+                      name: NOx index
+                      min: 1
+                      max: 350
+                      needle: true
+                      segments:
+                        - { from: 1, color: "#2e9e44" }
+                        - { from: 50, color: "#f2c037" }
+                        - { from: 100, color: "#f08c2e" }
+                        - { from: 300, color: "#d93a3a" }
+                    - &formaldehyde
+                      type: gauge
+                      entity: sensor.atmocube_formaldehyde
+                      name: Formaldehyde
+                      min: 0
+                      max: 0.4
+                      needle: true
+                      segments:
+                        - { from: 0, color: "#2e9e44" }
+                        - { from: 0.06, color: "#f2c037" }
+                        - { from: 0.11, color: "#f08c2e" }
+                        - { from: 0.31, color: "#d93a3a" }
+                    - &pm1
+                      type: gauge
+                      entity: sensor.atmocube_pm1
+                      name: PM1
+                      min: 0
+                      max: 80
+                      needle: true
+                      segments:
+                        - { from: 0, color: "#2e9e44" }
+                        - { from: 15, color: "#f2c037" }
+                        - { from: 35, color: "#f08c2e" }
+                        - { from: 62, color: "#d93a3a" }
+                    - &pm2_5
+                      type: gauge
+                      entity: sensor.atmocube_pm2_5
+                      name: PM2.5
+                      min: 0
+                      max: 120
+                      needle: true
+                      segments:
+                        - { from: 0, color: "#2e9e44" }
+                        - { from: 21, color: "#f2c037" }
+                        - { from: 51, color: "#f08c2e" }
+                        - { from: 91, color: "#d93a3a" }
+                    - &pm4
+                      type: gauge
+                      entity: sensor.atmocube_pm4
+                      name: PM4
+                      min: 0
+                      max: 120
+                      needle: true
+                      segments:
+                        - { from: 0, color: "#2e9e44" }
+                        - { from: 21, color: "#f2c037" }
+                        - { from: 51, color: "#f08c2e" }
+                        - { from: 91, color: "#d93a3a" }
+                    - &pm10
+                      type: gauge
+                      entity: sensor.atmocube_pm10
+                      name: PM10
+                      min: 0
+                      max: 160
+                      needle: true
+                      segments:
+                        - { from: 0, color: "#2e9e44" }
+                        - { from: 31, color: "#f2c037" }
+                        - { from: 76, color: "#f08c2e" }
+                        - { from: 126, color: "#d93a3a" }
+                    - &abs_humidity
+                      type: gauge
+                      entity: sensor.atmocube_absolute_humidity
+                      name: Abs. humidity
+                      min: 0
+                      max: 20
+                      needle: true
+                      segments:
+                        - { from: 0, color: "#4a90c2" }
+                - type: horizontal-stack
+                  cards:
+                    - &h_aqi
+                      type: history-graph
+                      hours_to_show: 24
+                      entities:
+                        - entity: sensor.atmocube_air_quality_index
+                          name: Air quality
+                    - &h_co2
+                      type: history-graph
+                      hours_to_show: 24
+                      entities:
+                        - entity: sensor.atmocube_co2
+                          name: CO₂
+                    - &h_temperature
+                      type: history-graph
+                      hours_to_show: 24
+                      entities:
+                        - entity: sensor.atmocube_temperature
+                          name: Temperature
+                    - &h_humidity
+                      type: history-graph
+                      hours_to_show: 24
+                      entities:
+                        - entity: sensor.atmocube_humidity
+                          name: Humidity
+                - type: horizontal-stack
+                  cards:
+                    - &h_noise
+                      type: history-graph
+                      hours_to_show: 24
+                      entities:
+                        - entity: sensor.atmocube_noise
+                          name: Noise
+                    - &h_tvoc
+                      type: history-graph
+                      hours_to_show: 24
+                      entities:
+                        - entity: sensor.atmocube_tvoc
+                          name: TVOC
+                    - &h_indexes
+                      type: history-graph
+                      hours_to_show: 24
+                      entities:
+                        - entity: sensor.atmocube_voc_index
+                          name: VOC index
+                        - entity: sensor.atmocube_nox_index
+                          name: NOx index
+                    - &h_particles
+                      type: history-graph
+                      hours_to_show: 24
+                      entities:
+                        - entity: sensor.atmocube_pm1
+                          name: PM1
+                        - entity: sensor.atmocube_pm2_5
+                          name: PM2.5
+                        - entity: sensor.atmocube_pm10
+                          name: PM10
 
-      - type: grid
-        cards:
-          - type: heading
-            heading: Particles
-            icon: mdi:blur
-          - type: gauge
-            entity: sensor.atmocube_pm1
-            name: PM1
-            min: 0
-            max: 80
-            needle: true
-            segments:
-              - { from: 0, color: "#2e9e44" }
-              - { from: 15, color: "#f2c037" }
-              - { from: 35, color: "#f08c2e" }
-              - { from: 62, color: "#d93a3a" }
-            grid_options: { columns: 3 }
-          - type: gauge
-            entity: sensor.atmocube_pm2_5
-            name: PM2.5
-            min: 0
-            max: 120
-            needle: true
-            segments:
-              - { from: 0, color: "#2e9e44" }
-              - { from: 21, color: "#f2c037" }
-              - { from: 51, color: "#f08c2e" }
-              - { from: 91, color: "#d93a3a" }
-            grid_options: { columns: 3 }
-          - type: gauge
-            entity: sensor.atmocube_pm4
-            name: PM4
-            min: 0
-            max: 120
-            needle: true
-            segments:
-              - { from: 0, color: "#2e9e44" }
-              - { from: 21, color: "#f2c037" }
-              - { from: 51, color: "#f08c2e" }
-              - { from: 91, color: "#d93a3a" }
-            grid_options: { columns: 3 }
-          - type: gauge
-            entity: sensor.atmocube_pm10
-            name: PM10
-            min: 0
-            max: 160
-            needle: true
-            segments:
-              - { from: 0, color: "#2e9e44" }
-              - { from: 31, color: "#f2c037" }
-              - { from: 76, color: "#f08c2e" }
-              - { from: 126, color: "#d93a3a" }
-            grid_options: { columns: 3 }
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Comfort
-            icon: mdi:sofa-outline
-          # Temperature and humidity are best in the middle of the scale.
-          - type: gauge
-            entity: sensor.atmocube_temperature
-            name: Temperature
-            min: 5
-            max: 40
-            needle: true
-            segments:
-              - { from: 5, color: "#d93a3a" }
-              - { from: 11, color: "#f08c2e" }
-              - { from: 15, color: "#f2c037" }
-              - { from: 17, color: "#8bc34a" }
-              - { from: 20, color: "#2e9e44" }
-              - { from: 26, color: "#8bc34a" }
-              - { from: 29, color: "#f2c037" }
-              - { from: 33, color: "#f08c2e" }
-              - { from: 39, color: "#d93a3a" }
-            grid_options: { columns: 4 }
-          - type: gauge
-            entity: sensor.atmocube_humidity
-            name: Humidity
-            min: 0
-            max: 100
-            needle: true
-            segments:
-              - { from: 0, color: "#d93a3a" }
-              - { from: 15, color: "#f08c2e" }
-              - { from: 20, color: "#f2c037" }
-              - { from: 35, color: "#8bc34a" }
-              - { from: 40, color: "#2e9e44" }
-              - { from: 50, color: "#8bc34a" }
-              - { from: 65, color: "#f2c037" }
-              - { from: 75, color: "#f08c2e" }
-              - { from: 87, color: "#d93a3a" }
-            grid_options: { columns: 4 }
-          - type: gauge
-            entity: sensor.atmocube_noise
-            name: Noise
-            min: 20
-            max: 100
-            needle: true
-            segments:
-              - { from: 20, color: "#2e9e44" }
-              - { from: 40, color: "#f2c037" }
-              - { from: 60, color: "#f08c2e" }
-              - { from: 80, color: "#d93a3a" }
-            grid_options: { columns: 4 }
-          # No good/bad rating from Atmo for these three.
-          - type: tile
-            entity: sensor.atmocube_light
-            name: Light
-          - type: tile
-            entity: sensor.atmocube_pressure
-            name: Pressure
-          - type: tile
-            entity: sensor.atmocube_absolute_humidity
-            name: Abs. humidity
-            icon: mdi:water
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Last 24 hours
-            icon: mdi:chart-line
-          - type: history-graph
-            title: CO₂
-            hours_to_show: 24
-            entities:
-              - entity: sensor.atmocube_co2
-                name: CO₂
-          - type: history-graph
-            title: Temperature
-            hours_to_show: 24
-            entities:
-              - entity: sensor.atmocube_temperature
-                name: Temperature
-          - type: history-graph
-            title: Humidity
-            hours_to_show: 24
-            entities:
-              - entity: sensor.atmocube_humidity
-                name: Humidity
-          - type: history-graph
-            title: Particles
-            hours_to_show: 24
-            entities:
-              - entity: sensor.atmocube_pm1
-                name: PM1
-              - entity: sensor.atmocube_pm2_5
-                name: PM2.5
-              - entity: sensor.atmocube_pm10
-                name: PM10
-          - type: history-graph
-            title: TVOC
-            hours_to_show: 24
-            entities:
-              - entity: sensor.atmocube_tvoc
-                name: TVOC
-          - type: history-graph
-            title: Noise
-            hours_to_show: 24
-            entities:
-              - entity: sensor.atmocube_noise
-                name: Noise
+          # ---------- Phones and narrow windows ----------
+          - type: conditional
+            conditions:
+              - condition: screen
+                media_query: "(max-width: 999px)"
+            card:
+              type: vertical-stack
+              cards:
+                - type: horizontal-stack
+                  cards: [*aqi, *co2, *noise]
+                - type: horizontal-stack
+                  cards: [*temperature, *humidity, *abs_humidity]
+                - type: horizontal-stack
+                  cards: [*light, *pressure]
+                - type: horizontal-stack
+                  cards: [*tvoc, *voc_index, *nox_index]
+                - type: horizontal-stack
+                  cards: [*pm1, *pm2_5, *pm10]
+                - type: horizontal-stack
+                  cards: [*pm4, *formaldehyde]
+                - *h_aqi
+                - *h_co2
+                - *h_temperature
+                - *h_humidity
+                - *h_noise
+                - *h_tvoc
+                - *h_indexes
+                - *h_particles
