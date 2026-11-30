@@ -8,7 +8,7 @@
 # end of the scale for anything worse.
 # Not published by Atmo, so assumed here: the air quality index bands
 # (standard AQI steps of 50) and PM4 (PM2.5 bands reused). Atmo does not rate
-# absolute humidity, so its gauge has a single neutral colour.
+# absolute humidity; its bands are our own (7-12 g/m3 is the comfortable middle).
 #
 # Two layouts from the same cards: a wide one (banner of main gauges, a row of
 # detail gauges, two rows of 24-hour charts) and a narrow one for phones.
@@ -216,10 +216,18 @@ views:
                       entity: sensor.atmocube_absolute_humidity
                       name: Abs. humidity
                       min: 0
-                      max: 20
+                      max: 21
                       needle: true
                       segments:
-                        - { from: 0, color: "#4a90c2" }
+                        - { from: 0, color: "#d93a3a" }
+                        - { from: 3, color: "#f08c2e" }
+                        - { from: 4, color: "#f2c037" }
+                        - { from: 5, color: "#8bc34a" }
+                        - { from: 7, color: "#2e9e44" }
+                        - { from: 12, color: "#8bc34a" }
+                        - { from: 14, color: "#f2c037" }
+                        - { from: 16, color: "#f08c2e" }
+                        - { from: 18, color: "#d93a3a" }
                 - type: horizontal-stack
                   cards:
                     - &h_aqi
