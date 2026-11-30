@@ -1,15 +1,18 @@
 # Atmocube air-quality dashboard (Home Assistant, YAML mode).
 # Registered in configuration.yaml under lovelace > dashboards.
 #
+# Gauges use our own card (www/atmocube-gauge.js, custom:atmo-gauge-card),
+# which prints the start and end of each scale.
+#
 # Gauge colour bands follow Atmo's published in-app thresholds
 # (support.atmotube.com, "Sensor thresholds"):
 #   green = good, yellow = moderate, orange = polluted, red = very polluted.
 # Each gauge stops a little inside the red band, so the needle rests at the
-# end of the scale for anything worse. The gauge card cannot print its scale,
-# so each name carries the range (start–end).
+# end of the scale for anything worse.
 # Not published by Atmo, so assumed here: the air quality index bands
 # (standard AQI steps of 50) and PM4 (PM2.5 bands reused). Atmo does not rate
-# absolute humidity; its bands are our own (7-12 g/m3 is the comfortable middle).
+# absolute humidity; its bands are our own (7-12 g/m3 is the comfortable middle),
+# as are the light zones (night / evening / day) and pressure zones.
 #
 # Two layouts from the same cards: a wide one (banner of main gauges, a row of
 # detail gauges, two rows of 24-hour charts) and a narrow one for phones.
@@ -36,24 +39,22 @@ views:
                     - type: horizontal-stack
                       cards:
                         - &aqi
-                          type: gauge
+                          type: custom:atmo-gauge-card
                           entity: sensor.atmocube_air_quality_index
-                          name: Air quality 0–200
+                          name: Air quality
                           min: 0
                           max: 200
-                          needle: true
                           segments:
                             - { from: 0, color: "#2e9e44" }
                             - { from: 51, color: "#f2c037" }
                             - { from: 101, color: "#f08c2e" }
                             - { from: 151, color: "#d93a3a" }
                         - &co2
-                          type: gauge
+                          type: custom:atmo-gauge-card
                           entity: sensor.atmocube_co2
-                          name: CO₂ 400–2000
+                          name: CO₂
                           min: 400
                           max: 2000
-                          needle: true
                           segments:
                             - { from: 400, color: "#2e9e44" }
                             - { from: 600, color: "#f2c037" }
@@ -63,12 +64,11 @@ views:
                     - type: horizontal-stack
                       cards:
                         - &temperature
-                          type: gauge
+                          type: custom:atmo-gauge-card
                           entity: sensor.atmocube_temperature
-                          name: Temperature 5–40
+                          name: Temperature
                           min: 5
                           max: 40
-                          needle: true
                           segments:
                             - { from: 5, color: "#d93a3a" }
                             - { from: 11, color: "#f08c2e" }
@@ -80,12 +80,11 @@ views:
                             - { from: 33, color: "#f08c2e" }
                             - { from: 39, color: "#d93a3a" }
                         - &humidity
-                          type: gauge
+                          type: custom:atmo-gauge-card
                           entity: sensor.atmocube_humidity
-                          name: Humidity 0–100
+                          name: Humidity
                           min: 0
                           max: 100
-                          needle: true
                           segments:
                             - { from: 0, color: "#d93a3a" }
                             - { from: 15, color: "#f08c2e" }
@@ -99,140 +98,141 @@ views:
                     - type: vertical-stack
                       cards:
                         - &light
-                          type: tile
+                          type: custom:atmo-gauge-card
+                          layout: bar
                           entity: sensor.atmocube_light
                           name: Light
-                          color: amber
-                          features_position: inline
-                          features:
-                            - type: bar-gauge
-                              min: 0
-                              max: 500
+                          min: 0
+                          max: 500
+                          segments:
+                            - { from: 0, color: "#2f3e73", label: Night }
+                            - { from: 50, color: "#7a6fb0", label: Evening }
+                            - { from: 200, color: "#f5d256", label: Day }
                         - &pressure
-                          type: tile
+                          type: custom:atmo-gauge-card
+                          layout: bar
                           entity: sensor.atmocube_pressure
                           name: Pressure
-                          features_position: inline
-                          features:
-                            - type: bar-gauge
-                              min: 960
-                              max: 1040
+                          min: 960
+                          max: 1040
+                          segments:
+                            - { from: 960, color: "#5b7aa6", label: Low }
+                            - { from: 1000, color: "#9fb3c8", label: Normal }
+                            - { from: 1020, color: "#c9d6e2", label: High }
                         - &abs_humidity
-                          type: tile
+                          type: custom:atmo-gauge-card
+                          layout: bar
                           entity: sensor.atmocube_absolute_humidity
                           name: Abs. humidity
                           icon: mdi:water
-                          color: blue
-                          features_position: inline
-                          features:
-                            - type: bar-gauge
-                              min: 0
-                              max: 20
+                          min: 0
+                          max: 21
+                          segments:
+                            - { from: 0, color: "#d93a3a" }
+                            - { from: 3, color: "#f08c2e" }
+                            - { from: 4, color: "#f2c037" }
+                            - { from: 5, color: "#8bc34a" }
+                            - { from: 7, color: "#2e9e44" }
+                            - { from: 12, color: "#8bc34a" }
+                            - { from: 14, color: "#f2c037" }
+                            - { from: 16, color: "#f08c2e" }
+                            - { from: 18, color: "#d93a3a" }
                 - type: horizontal-stack
                   cards:
                     - &tvoc
-                      type: gauge
+                      type: custom:atmo-gauge-card
                       entity: sensor.atmocube_tvoc
-                      name: TVOC 0–0.8
+                      name: TVOC
                       min: 0
                       max: 0.8
-                      needle: true
                       segments:
                         - { from: 0, color: "#2e9e44" }
                         - { from: 0.088, color: "#f2c037" }
                         - { from: 0.262, color: "#f08c2e" }
                         - { from: 0.661, color: "#d93a3a" }
                     - &voc_index
-                      type: gauge
+                      type: custom:atmo-gauge-card
                       entity: sensor.atmocube_voc_index
-                      name: VOC idx 1–400
+                      name: VOC index
                       min: 1
                       max: 400
-                      needle: true
                       segments:
                         - { from: 1, color: "#2e9e44" }
                         - { from: 200, color: "#f2c037" }
                         - { from: 250, color: "#f08c2e" }
                         - { from: 350, color: "#d93a3a" }
                     - &nox_index
-                      type: gauge
+                      type: custom:atmo-gauge-card
                       entity: sensor.atmocube_nox_index
-                      name: NOx idx 1–350
+                      name: NOx index
                       min: 1
                       max: 350
-                      needle: true
                       segments:
                         - { from: 1, color: "#2e9e44" }
                         - { from: 50, color: "#f2c037" }
                         - { from: 100, color: "#f08c2e" }
                         - { from: 300, color: "#d93a3a" }
                     - &formaldehyde
-                      type: gauge
+                      type: custom:atmo-gauge-card
                       entity: sensor.atmocube_formaldehyde
-                      name: CH₂O 0–0.4
+                      name: Formaldehyde
                       min: 0
                       max: 0.4
-                      needle: true
                       segments:
                         - { from: 0, color: "#2e9e44" }
                         - { from: 0.06, color: "#f2c037" }
                         - { from: 0.11, color: "#f08c2e" }
                         - { from: 0.31, color: "#d93a3a" }
                     - &pm1
-                      type: gauge
+                      type: custom:atmo-gauge-card
                       entity: sensor.atmocube_pm1
-                      name: PM1 0–80
+                      name: PM1
                       min: 0
                       max: 80
-                      needle: true
                       segments:
                         - { from: 0, color: "#2e9e44" }
                         - { from: 15, color: "#f2c037" }
                         - { from: 35, color: "#f08c2e" }
                         - { from: 62, color: "#d93a3a" }
                     - &pm2_5
-                      type: gauge
+                      type: custom:atmo-gauge-card
                       entity: sensor.atmocube_pm2_5
-                      name: PM2.5 0–120
+                      name: PM2.5
                       min: 0
                       max: 120
-                      needle: true
                       segments:
                         - { from: 0, color: "#2e9e44" }
                         - { from: 21, color: "#f2c037" }
                         - { from: 51, color: "#f08c2e" }
                         - { from: 91, color: "#d93a3a" }
                     - &pm4
-                      type: gauge
+                      type: custom:atmo-gauge-card
                       entity: sensor.atmocube_pm4
-                      name: PM4 0–120
+                      name: PM4
                       min: 0
                       max: 120
-                      needle: true
                       segments:
                         - { from: 0, color: "#2e9e44" }
                         - { from: 21, color: "#f2c037" }
                         - { from: 51, color: "#f08c2e" }
                         - { from: 91, color: "#d93a3a" }
                     - &pm10
-                      type: gauge
+                      type: custom:atmo-gauge-card
                       entity: sensor.atmocube_pm10
-                      name: PM10 0–160
+                      name: PM10
                       min: 0
                       max: 160
-                      needle: true
                       segments:
                         - { from: 0, color: "#2e9e44" }
                         - { from: 31, color: "#f2c037" }
                         - { from: 76, color: "#f08c2e" }
                         - { from: 126, color: "#d93a3a" }
                     - &noise
-                      type: gauge
+                      type: custom:atmo-gauge-card
                       entity: sensor.atmocube_noise
-                      name: Noise 20–100
+                      name: Noise
                       min: 20
                       max: 100
-                      needle: true
                       segments:
                         - { from: 20, color: "#2e9e44" }
                         - { from: 40, color: "#f2c037" }
@@ -306,18 +306,16 @@ views:
                 - type: horizontal-stack
                   cards: [*aqi, *co2]
                 - type: horizontal-stack
-                  cards: [*temperature, *humidity]
+                  cards: [*temperature, *humidity, *noise]
                 - *light
                 - *pressure
                 - *abs_humidity
                 - type: horizontal-stack
-                  cards: [*noise, *tvoc]
-                - type: horizontal-stack
-                  cards: [*voc_index, *nox_index]
-                - type: horizontal-stack
-                  cards: [*formaldehyde, *pm4]
+                  cards: [*tvoc, *voc_index, *nox_index]
                 - type: horizontal-stack
                   cards: [*pm1, *pm2_5, *pm10]
+                - type: horizontal-stack
+                  cards: [*pm4, *formaldehyde]
                 - *h_aqi
                 - *h_co2
                 - *h_temperature
