@@ -269,7 +269,18 @@ class KerairRecordingsCard extends HTMLElement {
     try {
       const res = await this._hass.callWS({ type: "media_source/resolve_media", media_content_id: clip.id });
       if (!this._ov || this._cur !== i) return;
+      // The camera sometimes refuses the first request; try once more before giving up.
+      let retried = false;
       video.onerror = () => {
+        if (!retried) {
+          retried = true;
+          setTimeout(() => {
+            if (!this._ov || this._cur !== i) return;
+            video.src = res.url;
+            video.play().catch(() => {});
+          }, 1500);
+          return;
+        }
         q("msg").textContent = "This clip could not be played here. Try “All” to open it in the media browser.";
       };
       video.onplaying = () => {

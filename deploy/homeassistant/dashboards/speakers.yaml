@@ -17,49 +17,52 @@ views:
           - type: heading
             heading: Whole house
             icon: mdi:home-sound-out
-          - type: button
-            name: Play everywhere
-            icon: mdi:speaker-multiple
-            show_state: false
-            grid_options: { columns: 8, rows: 2 }
-            tap_action:
-              action: perform-action
-              perform_action: media_player.join
-              target:
-                entity_id: media_player.kitchen_kitchen
-              data:
-                group_members:
-                  - media_player.library_library
-                  - media_player.piano_room_piano_room
-                  - media_player.basement_basement
-          - type: button
-            name: Separate rooms
-            icon: mdi:speaker
-            show_state: false
-            grid_options: { columns: 8, rows: 2 }
-            tap_action:
-              action: perform-action
-              perform_action: media_player.unjoin
-              target:
-                entity_id:
-                  - media_player.kitchen_kitchen
-                  - media_player.library_library
-                  - media_player.piano_room_piano_room
-                  - media_player.basement_basement
-          - type: button
-            name: Pause all
-            icon: mdi:pause-circle-outline
-            show_state: false
-            grid_options: { columns: 8, rows: 2 }
-            tap_action:
-              action: perform-action
-              perform_action: media_player.media_pause
-              target:
-                entity_id:
-                  - media_player.kitchen_kitchen
-                  - media_player.library_library
-                  - media_player.piano_room_piano_room
-                  - media_player.basement_basement
+          - type: horizontal-stack
+            grid_options: { columns: full }
+            cards:
+              - type: button
+                name: Play everywhere
+                icon: mdi:speaker-multiple
+                show_state: false
+                icon_height: 36px
+                tap_action:
+                  action: perform-action
+                  perform_action: media_player.join
+                  target:
+                    entity_id: media_player.kitchen_kitchen
+                  data:
+                    group_members:
+                      - media_player.library_library
+                      - media_player.piano_room_piano_room
+                      - media_player.basement_basement
+              - type: button
+                name: Separate rooms
+                icon: mdi:speaker
+                show_state: false
+                icon_height: 36px
+                tap_action:
+                  action: perform-action
+                  perform_action: media_player.unjoin
+                  target:
+                    entity_id:
+                      - media_player.kitchen_kitchen
+                      - media_player.library_library
+                      - media_player.piano_room_piano_room
+                      - media_player.basement_basement
+              - type: button
+                name: Pause all
+                icon: mdi:pause-circle-outline
+                show_state: false
+                icon_height: 36px
+                tap_action:
+                  action: perform-action
+                  perform_action: media_player.media_pause
+                  target:
+                    entity_id:
+                      - media_player.kitchen_kitchen
+                      - media_player.library_library
+                      - media_player.piano_room_piano_room
+                      - media_player.basement_basement
       - type: grid
         cards:
           - type: heading
