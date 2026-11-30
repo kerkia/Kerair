@@ -92,3 +92,18 @@ frontend:
 After changing the card, raise the `?v=` number (so browsers fetch the new
 file) and restart the `homeassistant` container. The dashboard file alone
 needs no restart, only a page reload.
+
+## Cameras and Speakers dashboards
+
+Two more file-based dashboards, registered next to `atmocube-air` under
+`lovelace > dashboards` as `kerair-cameras` (`dashboards/cameras.yaml`) and
+`kerair-speakers` (`dashboards/speakers.yaml`).
+
+- **Cameras**: the six wired Reolink cameras. Under each picture,
+  `www/kerair-recordings.js` (`custom:kerair-recordings-card`) lists the clips
+  the camera recorded that day, read from the camera's own storage through the
+  Reolink integration; tap a clip to play it, use the arrows to change day.
+  It is loaded by a second `extra_module_url` line
+  (`/local/kerair-recordings.js?v=2`).
+- **Speakers**: the four Sonos speakers, with whole-house buttons (group all,
+  separate, pause all), playback controls and a volume slider per room.
