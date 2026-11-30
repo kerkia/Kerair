@@ -1,0 +1,122 @@
+# Speakers dashboard (Home Assistant, YAML mode).
+# Registered in configuration.yaml under lovelace > dashboards.
+#
+# Three whole-house buttons, then one block per Sonos speaker: what is
+# playing with its controls, and a volume slider.
+title: Speakers
+views:
+  - title: Speakers
+    path: speakers
+    icon: mdi:speaker-multiple
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Whole house
+            icon: mdi:home-sound-out
+          - type: button
+            name: Play everywhere
+            icon: mdi:speaker-multiple
+            show_state: false
+            grid_options: { columns: 8, rows: 2 }
+            tap_action:
+              action: perform-action
+              perform_action: media_player.join
+              target:
+                entity_id: media_player.kitchen_kitchen
+              data:
+                group_members:
+                  - media_player.library_library
+                  - media_player.piano_room_piano_room
+                  - media_player.basement_basement
+          - type: button
+            name: Separate rooms
+            icon: mdi:speaker
+            show_state: false
+            grid_options: { columns: 8, rows: 2 }
+            tap_action:
+              action: perform-action
+              perform_action: media_player.unjoin
+              target:
+                entity_id:
+                  - media_player.kitchen_kitchen
+                  - media_player.library_library
+                  - media_player.piano_room_piano_room
+                  - media_player.basement_basement
+          - type: button
+            name: Pause all
+            icon: mdi:pause-circle-outline
+            show_state: false
+            grid_options: { columns: 8, rows: 2 }
+            tap_action:
+              action: perform-action
+              perform_action: media_player.media_pause
+              target:
+                entity_id:
+                  - media_player.kitchen_kitchen
+                  - media_player.library_library
+                  - media_player.piano_room_piano_room
+                  - media_player.basement_basement
+      - type: grid
+        cards:
+          - type: heading
+            heading: Kitchen
+            icon: mdi:silverware-fork-knife
+          - type: media-control
+            entity: media_player.kitchen_kitchen
+          - type: tile
+            entity: media_player.kitchen_kitchen
+            name: Volume
+            icon: mdi:volume-high
+            hide_state: true
+            features_position: inline
+            features:
+              - type: media-player-volume-slider
+      - type: grid
+        cards:
+          - type: heading
+            heading: Library
+            icon: mdi:bookshelf
+          - type: media-control
+            entity: media_player.library_library
+          - type: tile
+            entity: media_player.library_library
+            name: Volume
+            icon: mdi:volume-high
+            hide_state: true
+            features_position: inline
+            features:
+              - type: media-player-volume-slider
+      - type: grid
+        cards:
+          - type: heading
+            heading: Piano room
+            icon: mdi:piano
+          - type: media-control
+            entity: media_player.piano_room_piano_room
+          - type: tile
+            entity: media_player.piano_room_piano_room
+            name: Volume
+            icon: mdi:volume-high
+            hide_state: true
+            features_position: inline
+            features:
+              - type: media-player-volume-slider
+      - type: grid
+        cards:
+          - type: heading
+            heading: Basement
+            icon: mdi:stairs-down
+          - type: media-control
+            entity: media_player.basement_basement
+          - type: tile
+            entity: media_player.basement_basement
+            name: Volume
+            icon: mdi:volume-high
+            hide_state: true
+            features_position: inline
+            features:
+              - type: media-player-volume-slider

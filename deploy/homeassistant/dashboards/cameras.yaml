@@ -1,0 +1,149 @@
+# Cameras dashboard (Home Assistant, YAML mode).
+# Registered in configuration.yaml under lovelace > dashboards.
+#
+# One block per camera: its name with person / motion indicators, a picture
+# that refreshes every few seconds (tap it for live video), and a strip of the
+# day's recorded clips (www/kerair-recordings.js, custom:kerair-recordings-card).
+title: Cameras
+views:
+  - title: Cameras
+    path: cameras
+    icon: mdi:cctv
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Entrance
+            icon: mdi:door
+            badges:
+              - type: entity
+                entity: binary_sensor.entrance_entrance_person
+                show_state: false
+                color: red
+              - type: entity
+                entity: binary_sensor.entrance_entrance_motion
+                show_state: false
+                color: amber
+          - type: picture-entity
+            entity: camera.entrance_entrance_fluent
+            camera_view: auto
+            show_name: false
+            show_state: false
+          - type: custom:kerair-recordings-card
+            entity: camera.entrance_entrance_fluent
+            name: Entrance
+          - type: tile
+            entity: light.entrance_entrance_floodlight
+            name: Floodlight
+      - type: grid
+        cards:
+          - type: heading
+            heading: Kitchen
+            icon: mdi:silverware-fork-knife
+            badges:
+              - type: entity
+                entity: binary_sensor.kitchen_kitchen_person
+                show_state: false
+                color: red
+              - type: entity
+                entity: binary_sensor.kitchen_kitchen_motion
+                show_state: false
+                color: amber
+          - type: picture-entity
+            entity: camera.kitchen_kitchen_fluent
+            camera_view: auto
+            show_name: false
+            show_state: false
+          - type: custom:kerair-recordings-card
+            entity: camera.kitchen_kitchen_fluent
+            name: Kitchen
+      - type: grid
+        cards:
+          - type: heading
+            heading: Piano
+            icon: mdi:piano
+            badges:
+              - type: entity
+                entity: binary_sensor.piano_room_piano_person
+                show_state: false
+                color: red
+              - type: entity
+                entity: binary_sensor.piano_room_piano_motion
+                show_state: false
+                color: amber
+          - type: picture-entity
+            entity: camera.piano_room_piano_fluent
+            camera_view: auto
+            show_name: false
+            show_state: false
+          - type: custom:kerair-recordings-card
+            entity: camera.piano_room_piano_fluent
+            name: Piano
+      - type: grid
+        cards:
+          - type: heading
+            heading: Chess
+            icon: mdi:chess-knight
+            badges:
+              - type: entity
+                entity: binary_sensor.chess_person
+                show_state: false
+                color: red
+              - type: entity
+                entity: binary_sensor.chess_motion
+                show_state: false
+                color: amber
+          - type: picture-entity
+            entity: camera.chess_fluent
+            camera_view: auto
+            show_name: false
+            show_state: false
+          - type: custom:kerair-recordings-card
+            entity: camera.chess_fluent
+            name: Chess
+      - type: grid
+        cards:
+          - type: heading
+            heading: Basement
+            icon: mdi:stairs-down
+            badges:
+              - type: entity
+                entity: binary_sensor.basement_basement_person
+                show_state: false
+                color: red
+              - type: entity
+                entity: binary_sensor.basement_basement_motion
+                show_state: false
+                color: amber
+          - type: picture-entity
+            entity: camera.basement_basement_fluent
+            camera_view: auto
+            show_name: false
+            show_state: false
+          - type: custom:kerair-recordings-card
+            entity: camera.basement_basement_fluent
+            name: Basement
+      - type: grid
+        cards:
+          - type: heading
+            heading: Furnace
+            icon: mdi:water-boiler
+            badges:
+              - type: entity
+                entity: binary_sensor.furnace_room_furnace_person
+                show_state: false
+                color: red
+              - type: entity
+                entity: binary_sensor.furnace_room_furnace_motion
+                show_state: false
+                color: amber
+          - type: picture-entity
+            entity: camera.furnace_room_furnace_fluent
+            camera_view: auto
+            show_name: false
+            show_state: false
+          - type: custom:kerair-recordings-card
+            entity: camera.furnace_room_furnace_fluent
+            name: Furnace
