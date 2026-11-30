@@ -77,3 +77,18 @@ lovelace:
 ```
 
 It is a file-based dashboard: edit the file, not the Home Assistant UI.
+
+Its gauges are our own card, `deploy/homeassistant/www/atmocube-gauge.js`
+(`custom:atmo-gauge-card`; on the NAS: `config/www/atmocube-gauge.js`),
+loaded by this block in `configuration.yaml`:
+
+```yaml
+frontend:
+  themes: !include_dir_merge_named themes
+  extra_module_url:
+    - /local/atmocube-gauge.js?v=2
+```
+
+After changing the card, raise the `?v=` number (so browsers fetch the new
+file) and restart the `homeassistant` container. The dashboard file alone
+needs no restart, only a page reload.
