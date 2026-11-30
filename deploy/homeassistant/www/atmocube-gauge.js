@@ -22,6 +22,15 @@
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+// Icons for the bar layout when the card and the entity do not name one.
+const ICONS = {
+  illuminance: "mdi:brightness-5",
+  atmospheric_pressure: "mdi:gauge",
+  humidity: "mdi:water-percent",
+  temperature: "mdi:thermometer",
+  sound_pressure: "mdi:ear-hearing",
+};
+
 const STYLE = `
   :host { display: block; height: 100%; }
   ha-card { height: 100%; box-sizing: border-box; cursor: pointer; overflow: hidden; }
@@ -35,7 +44,8 @@ const STYLE = `
   .mm { fill: var(--secondary-text-color, #727272); font-size: 8px; }
   .name { fill: var(--primary-text-color, #212121); font-size: 10.5px; }
   ha-card.bar { display: flex; align-items: center; gap: 10px; padding: 6px 12px; min-height: 56px; }
-  .icon { flex: none; color: var(--state-icon-color, var(--secondary-text-color)); --mdc-icon-size: 24px; }
+  .icon { flex: none; width: 24px; height: 24px; color: var(--state-icon-color, var(--secondary-text-color)); --mdc-icon-size: 24px; }
+  .icon ha-icon { display: block; }
   .info { flex: 1 1 45%; min-width: 0; }
   .info div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bname { font-size: 14px; font-weight: 500; line-height: 20px; color: var(--primary-text-color, #212121); }
@@ -129,11 +139,6 @@ class AtmoGaugeCard extends HTMLElement {
     const m = this._model();
     const body = this._config.layout === "bar" ? this._bar(m) : this._arc(m);
     this.shadowRoot.innerHTML = "<style>" + STYLE + "</style>" + body;
-    const icon = this.shadowRoot.querySelector("ha-state-icon");
-    if (icon) {
-      icon.hass = this._hass;
-      icon.stateObj = m.st;
-    }
   }
 
   _arc(m) {
@@ -152,13 +157,13 @@ class AtmoGaugeCard extends HTMLElement {
       .join("");
     let needle = "";
     if (m.pos !== null) {
-      const [x1, y1] = pt(m.pos, 37).split(" ");
+      const [x1, y1] = pt(m.pos, 41.5).split(" ");
       const [x2, y2] = pt(m.pos, 54.5).split(" ");
       const line = 'x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"';
       needle = '<line class="needle-bg" ' + line + '/><line class="needle" ' + line + "/>";
     }
     // Shrink long values so they stay inside the arc.
-    const size = Math.min(14, 72 / (Math.max(1, m.text.length) * 0.56));
+    const size = Math.min(14, 60 / (Math.max(1, m.text.length) * 0.56));
     return (
       '<ha-card class="arc"><svg viewBox="0 0 120 92" role="img" aria-label="' +
       esc(m.name + ": " + m.text) + '">' + bands + needle +
@@ -172,7 +177,8 @@ class AtmoGaugeCard extends HTMLElement {
 
   _bar(m) {
     const c = this._config;
-    const icon = c.icon ? '<ha-icon icon="' + esc(c.icon) + '"></ha-icon>' : "<ha-state-icon></ha-state-icon>";
+    const attrs = m.st ? m.st.attributes : {};
+    const icon = '<ha-icon icon="' + esc(c.icon || attrs.icon || ICONS[attrs.device_class] || "mdi:gauge") + '"></ha-icon>';
     const segs = m.bands
       .map(
         (b) =>
