@@ -37,9 +37,16 @@ Build the front end on the PC (`npm run build` in `frontend/`), copy
   `.env` in that folder on the NAS.
 - Routes: `kerair.ozimut.com` -> `http://localhost:8000`,
   `home.ozimut.com` -> `http://localhost:8123`.
-- Both hostnames are behind one Cloudflare Access application (`kerair`,
+- `kerair.ozimut.com` is behind a Cloudflare Access application (`kerair`,
   policy "Owner only": a single allowed email, one-time code login,
   24-hour sessions).
+- `home.ozimut.com` is not behind Access (since 2026-12-01), so family members
+  and the Home Assistant phone app can sign in directly. Home Assistant's own
+  login is the only barrier: one account per person, regular users not
+  administrators, two-step login on admin accounts. After 5 failed logins an
+  address is banned (`login_attempts_threshold: 5` in `config/.storage/http`);
+  bans are listed in `config/ip_bans.yaml` and removed by deleting the line and
+  restarting Home Assistant.
 - Login method: the "One-time PIN" identity provider must be added in Zero
   Trust (Integrations > Identity providers); new teams only have "Cloudflare".
 - Home Assistant must trust the local proxy (`127.0.0.1`, `::1`). Since
