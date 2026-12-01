@@ -290,8 +290,12 @@ views:
                       type: history-graph
                       hours_to_show: 24
                       entities:
+                        - entity: sensor.atmocube_pm1
+                          name: PM1
                         - entity: sensor.atmocube_pm2_5
                           name: PM2.5
+                        - entity: sensor.atmocube_pm4
+                          name: PM4
                         - entity: sensor.atmocube_pm10
                           name: PM10
 
