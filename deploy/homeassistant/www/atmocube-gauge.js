@@ -34,7 +34,7 @@ const ICONS = {
 const STYLE = `
   :host { display: block; height: 100%; }
   ha-card { height: 100%; box-sizing: border-box; cursor: pointer; overflow: hidden; }
-  ha-card.arc { display: flex; align-items: center; justify-content: center; padding: 8px 6px 6px; }
+  ha-card.arc { display: flex; align-items: center; justify-content: center; padding: 5px 6px 3px; }
   svg { display: block; width: 100%; }
   .band { fill: none; stroke-width: 11; }
   .needle-bg { stroke: var(--ha-card-background, var(--card-background-color, #fff)); stroke-width: 5.5; stroke-linecap: round; }
